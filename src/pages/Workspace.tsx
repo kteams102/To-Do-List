@@ -168,17 +168,20 @@ export default function Workspace() {
   }
 
   const copyInviteLink = async (inviteCode: string) => {
-    // Use local IP for better cross-environment testing
-    const localIP = window.location.hostname === 'localhost' ? '192.168.1.100' : window.location.hostname
-    const inviteUrl = `http://${localIP}:${window.location.port}/join/${inviteCode}`
+    // For local development, use localhost which is more reliable
+    // Users on the same network can access via localhost if they're on the same machine
+    // or via your actual local IP if they're on different machines
+    const inviteUrl = `http://localhost:${window.location.port}/join/${inviteCode}`
     
     console.log('Generated invite URL:', inviteUrl)
+    console.log('Note: For cross-device testing, manually replace "localhost" with your actual local IP address')
     
     try {
       await navigator.clipboard.writeText(inviteUrl)
       toast({
         title: "Link copied!",
-        description: "Invite link copied to clipboard",
+        description: "Invite link copied to clipboard. For cross-device testing, replace 'localhost' with your actual IP address.",
+        duration: 6000,
       })
     } catch (error) {
       // Fallback for older browsers
@@ -191,7 +194,8 @@ export default function Workspace() {
       
       toast({
         title: "Link copied!",
-        description: "Invite link copied to clipboard",
+        description: "Invite link copied to clipboard. For cross-device testing, replace 'localhost' with your actual IP address.",
+        duration: 6000,
       })
     }
   }
